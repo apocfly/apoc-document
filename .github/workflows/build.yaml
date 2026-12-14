@@ -6,7 +6,7 @@ on:
       - "main"
     paths-ignore:
       - ".gitignore"
-      - "CLAUDE.md"
+      - "AGENTS.md"
       - "CODE_OF_CONDUCT.md"
       - "LICENSE"
       - "README.md"

@@ -57,7 +57,7 @@ export default defineConfig({
         },
         socialLinks: [
             {icon: 'github', link: 'https://github.com/apocfly/apoc-document'}
-        ],
+        ]
     },
     locales: {
         root: {
@@ -82,10 +82,11 @@ export default defineConfig({
                 ],
                 sidebar: [
                     {
-                        text: '平台守则',
+                        text: '平台相关文件',
                         items: [
-                            {text: '行为准则', link: '/general/coc'},
-                            {text: '管制员培训大纲', link: '/general/cto'}
+                            {text: '组织架构', link: '/general/department'},
+                            {text: '行为准则', link: '/general/coc'}
+                            // {text: '管制员培训大纲', link: '/general/cto'}
                         ]
                     },
                     {
@@ -99,7 +100,7 @@ export default defineConfig({
                             {text: '飞行计划提交', link: '/tutorial/flightplan'},
                             {text: '航路查询', link: '/tutorial/route'},
                             {text: 'Hoppie DCL使用教程', link: '/tutorial/dcl'},
-                            {text: '双人机组协同驾驶教程', link: '/tutorial/copilot'},
+                            {text: '双人机组协同驾驶教程', link: '/tutorial/copilot'}
                         ]
                     },
                     {
@@ -116,7 +117,7 @@ export default defineConfig({
                             {text: '航空器尾流间隔', link: '/aviation/turbulence'},
                             {text: '程序过渡点', link: '/aviation/via'},
                             {text: '陆空对话', link: '/aviation/airground'},
-                            {text: '本场起落', link: '/aviation/local_training'},
+                            {text: '本场起落', link: '/aviation/local_training'}
                         ]
                     },
                     {
