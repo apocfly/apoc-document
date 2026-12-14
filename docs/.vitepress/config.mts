@@ -1,10 +1,10 @@
 import {defineConfig} from 'vitepress'
 import type {MarkdownItAsync} from "markdown-it-async";
 import footnote from 'markdown-it-footnote';
-import {tooltipPlugin} from "./plugins/tooltip";
-import {authorPlugin} from "./plugins/author";
-import {effectPlugin} from "./plugins/effect";
-import {revisionPlugin} from "./plugins/revision";
+import {tooltipPlugin} from "./plugins/tooltip.ts";
+import {authorPlugin} from "./plugins/author.ts";
+import {effectPlugin} from "./plugins/effect.ts";
+import {revisionPlugin} from "./plugins/revision.ts";
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({

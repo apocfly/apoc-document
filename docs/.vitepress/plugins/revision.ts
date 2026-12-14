@@ -1,5 +1,5 @@
 import MarkdownIt from "markdown-it";
-import { resolvePerson } from "../realnames";
+import { resolvePerson } from "../realnames.ts";
 
 type RevisionEntry = {
     date: string

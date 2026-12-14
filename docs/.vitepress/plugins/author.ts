@@ -1,5 +1,5 @@
 import MarkdownIt from "markdown-it";
-import { resolvePerson } from "../realnames";
+import { resolvePerson } from "../realnames.ts";
 
 const pageAuthorDefaults = {
     root: {
@@ -38,14 +38,7 @@ const getLocalizedValue = (
     return value ?? fallback
 }
 
-// MathJax 输出的 SVG 属性为小写 viewbox，需归一化为 viewBox；
-// 此处必须 return，否则数学渲染器返回 undefined，公式会渲染成字面文本 "undefined"
-const normalizeMathSvg = (value: string) => value.replace(/viewbox=/g, 'viewBox=')
-
 export const authorPlugin = (md: MarkdownIt) => {
-    const renderInlineMath = md.renderer.rules.math_inline
-    const renderBlockMath = md.renderer.rules.math_block
-
     md.core.ruler.before('anchor', 'page_author', (state) => {
         const locale = getPageAuthorLocale(state.env.relativePath)
         const defaults = pageAuthorDefaults[locale]
@@ -80,12 +73,4 @@ export const authorPlugin = (md: MarkdownIt) => {
             return
         }
     })
-
-    if (renderInlineMath) {
-        md.renderer.rules.math_inline = (...args) => normalizeMathSvg(renderInlineMath(...args))
-    }
-
-    if (renderBlockMath) {
-        md.renderer.rules.math_block = (...args) => normalizeMathSvg(renderBlockMath(...args))
-    }
 }
