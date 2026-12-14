@@ -1,26 +1,41 @@
 import MarkdownIt from "markdown-it";
+import { resolvePerson } from "../realnames";
 
 type RevisionEntry = {
-    version?: string
-    date?: string
-    description?: string
-    editor?: string
+    date: string
+    description: string
+    editor: string[]
 }
 
-const revisionLabels: Record<string, Record<string, string>> = {
+type RevisionRow = RevisionEntry & {
+    version: string
+}
+
+type RevisionLabels = {
+    title: string
+    version: string
+    date: string
+    description: string
+    editor: string
+    editorSeparator: string
+}
+
+const revisionLabels: Record<string, RevisionLabels> = {
     root: {
         title: '修订记录',
         version: '版本',
         date: '时间',
         description: '描述',
-        editor: '编者'
+        editor: '编者',
+        editorSeparator: '、'
     },
     en: {
         title: 'Revision history',
         version: 'Version',
         date: 'Date',
         description: 'Description',
-        editor: 'Editor'
+        editor: 'Editor',
+        editorSeparator: ', '
     }
 }
 
@@ -37,6 +52,14 @@ const getLocale = (relativePath?: string) => {
     return firstSegment && firstSegment in revisionLabels ? firstSegment : 'root'
 }
 
+const normalizeEditors = (value: unknown): string[] => {
+    const items = Array.isArray(value) ? value : typeof value === 'string' ? [value] : []
+
+    return items
+        .map((item) => resolvePerson(item).trim())
+        .filter((item) => item.length > 0)
+}
+
 // 版本日期写法不统一，统一按 年/月/日 解析后倒序，解析失败时保持原有顺序
 const parseDate = (value: string) => {
     const parts = value.match(/\d+/g)
@@ -50,20 +73,20 @@ const parseDate = (value: string) => {
     return year * 10000 + month * 100 + day
 }
 
-const normalizeRevisions = (value: unknown): RevisionEntry[] => {
+const normalizeRevisions = (value: unknown): RevisionRow[] => {
     if (!Array.isArray(value)) {
         return []
     }
 
     return value
-        .filter((entry): entry is RevisionEntry => !!entry && typeof entry === 'object')
-        .map((entry) => ({
-            version: entry.version === undefined ? '' : String(entry.version),
+        .filter((entry): entry is Record<string, unknown> => !!entry && typeof entry === 'object')
+        .map((entry, index) => ({
+            version: `R${index + 1}`,
             date: entry.date === undefined ? '' : String(entry.date),
             description: entry.description === undefined ? '' : String(entry.description),
-            editor: entry.editor === undefined ? '' : String(entry.editor)
+            editor: normalizeEditors(entry.editor)
         }))
-        .filter((entry) => entry.version || entry.date || entry.description || entry.editor)
+        .filter((entry) => entry.date || entry.description || entry.editor.length)
         .sort((a, b) => {
             const left = parseDate(a.date)
             const right = parseDate(b.date)
@@ -76,14 +99,14 @@ const normalizeRevisions = (value: unknown): RevisionEntry[] => {
         })
 }
 
-const renderTable = (entries: RevisionEntry[], labels: Record<string, string>) => {
+const renderTable = (entries: RevisionRow[], labels: RevisionLabels) => {
     const head = ['version', 'date', 'description', 'editor']
-        .map((key) => `<th>${labels[key]}</th>`)
+        .map((key) => `<th>${labels[key as keyof RevisionLabels]}</th>`)
         .join('')
 
     const body = entries.map((entry) => {
-        const cells = [entry.version, entry.date, entry.description, entry.editor]
-            .map((cell, index) => `<td${index === 2 ? ' class="page-revisions-description"' : ''}>${escapeHtml(cell ?? '')}</td>`)
+        const cells = [entry.version, entry.date, entry.description, entry.editor.join(labels.editorSeparator)]
+            .map((cell, index) => `<td${index === 2 ? ' class="page-revisions-description"' : ''}>${escapeHtml(cell)}</td>`)
             .join('')
 
         return `<tr>${cells}</tr>`

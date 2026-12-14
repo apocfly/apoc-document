@@ -1,4 +1,5 @@
 import MarkdownIt from "markdown-it";
+import { resolvePerson } from "../realnames";
 
 const pageAuthorDefaults = {
     root: {
@@ -54,7 +55,7 @@ export const authorPlugin = (md: MarkdownIt) => {
             return
         }
 
-        const authorText = Array.isArray(author) ? author.join(', ') : String(author)
+        const authorText = Array.isArray(author) ? author.map(resolvePerson).join(', ') : resolvePerson(author)
         const labelText = `${defaults.label}：`
 
         for (let index = 0; index < state.tokens.length; index++) {
