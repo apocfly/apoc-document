@@ -12,7 +12,7 @@
 
 .vp-doc .page-title-author {
     color: var(--vp-c-text-2);
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 500;
     line-height: 24px;
     white-space: nowrap;
@@ -22,6 +22,57 @@
     .vp-doc .page-title-meta {
         margin: 8px 0 28px;
     }
+}
+
+.vp-doc .page-title-effect {
+    display: inline-flex;
+    align-items: center;
+    color: var(--vp-c-text-2);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 22px;
+    white-space: nowrap;
+}
+
+.vp-doc .page-revisions {
+    margin: 16px 0 32px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+    padding: 0 16px;
+}
+
+.vp-doc .page-revisions summary {
+    padding: 10px 0;
+    color: var(--vp-c-text-1);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vp-doc .page-revisions[open] summary {
+    border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc .page-revisions-body {
+    overflow-x: auto;
+}
+
+.vp-doc .page-revisions-body table {
+    display: table;
+    width: 100%;
+    margin: 8px 0 12px;
+    font-size: 13px;
+}
+
+.vp-doc .page-revisions-body th,
+.vp-doc .page-revisions-body td {
+    padding: 6px 10px;
+    white-space: nowrap;
+}
+
+.vp-doc .page-revisions-body td.page-revisions-description {
+    min-width: 240px;
+    white-space: normal;
 }
 
 .vp-doc-tip {

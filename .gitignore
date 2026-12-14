@@ -5,6 +5,7 @@
 # AI agent configuration
 .claude
 .codex
+temp
 
 # installed packages
 node_modules

@@ -3,6 +3,8 @@ import type {MarkdownItAsync} from "markdown-it-async";
 import footnote from 'markdown-it-footnote';
 import {tooltipPlugin} from "./plugins/tooltip";
 import {authorPlugin} from "./plugins/author";
+import {effectPlugin} from "./plugins/effect";
+import {revisionPlugin} from "./plugins/revision";
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -18,6 +20,8 @@ export default defineConfig({
             md.use(footnote);
             md.use(tooltipPlugin);
             md.use(authorPlugin);
+            md.use(effectPlugin);
+            md.use(revisionPlugin);
         }
     },
     head: [
@@ -85,8 +89,9 @@ export default defineConfig({
                         text: '平台相关文件',
                         items: [
                             {text: '组织架构', link: '/general/department'},
-                            {text: '行为准则', link: '/general/coc'}
-                            // {text: '管制员培训大纲', link: '/general/cto'}
+                            {text: '行为准则', link: '/general/coc'},
+                            {text: '管制员行为准则', link: '/general/coc-ctr'},
+                            {text: '管制员培训大纲', link: '/general/cto'}
                         ]
                     },
                     {
