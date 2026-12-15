@@ -90,7 +90,7 @@ export default defineConfig({
                         items: [
                             {text: '组织架构', link: '/general/department'},
                             {text: '行为准则', link: '/general/coc'},
-                            {text: '管制员行为准则', link: '/general/coc-ctr'},
+                            {text: '管制员行为准则', link: '/general/coc-atc'},
                             {text: '管制员培训大纲', link: '/general/cto'}
                         ]
                     },

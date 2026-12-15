@@ -38,17 +38,54 @@ const getLocalizedValue = (
     return value ?? fallback
 }
 
+// 未手动填写作者时，回退为修订记录中的编辑者，按出现顺序去重
+const getRevisionAuthors = (frontmatter?: Record<string, unknown>) => {
+    const revisions = frontmatter?.revisions
+
+    if (!Array.isArray(revisions)) {
+        return []
+    }
+
+    const authors: string[] = []
+
+    for (const revision of revisions) {
+        if (!revision || typeof revision !== 'object') {
+            continue
+        }
+
+        const editors = (revision as Record<string, unknown>).editor
+        const items = Array.isArray(editors) ? editors : typeof editors === 'string' ? [editors] : []
+
+        for (const item of items) {
+            const name = resolvePerson(String(item)).trim()
+
+            if (name && !authors.includes(name)) {
+                authors.push(name)
+            }
+        }
+    }
+
+    return authors
+}
+
 export const authorPlugin = (md: MarkdownIt) => {
     md.core.ruler.before('anchor', 'page_author', (state) => {
         const locale = getPageAuthorLocale(state.env.relativePath)
         const defaults = pageAuthorDefaults[locale]
-        const author = getLocalizedValue(state.env.frontmatter?.author, locale, false)
+        const frontmatter = state.env.frontmatter as Record<string, unknown> | undefined
+        const author = getLocalizedValue(frontmatter?.author as LocalizedValue | undefined, locale, false)
 
-        if (!author) {
+        if (author === false && frontmatter?.author === false) {
             return
         }
 
-        const authorText = Array.isArray(author) ? author.map(resolvePerson).join(', ') : resolvePerson(author)
+        const authors = author ? (Array.isArray(author) ? author.map(resolvePerson) : [resolvePerson(author)]) : getRevisionAuthors(frontmatter)
+
+        if (!authors.length) {
+            return
+        }
+
+        const authorText = authors.join(', ')
         const labelText = `${defaults.label}：`
 
         for (let index = 0; index < state.tokens.length; index++) {

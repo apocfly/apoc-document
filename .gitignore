@@ -5,6 +5,7 @@
 # AI agent configuration
 .claude
 .codex
+.agents
 temp
 
 # installed packages
