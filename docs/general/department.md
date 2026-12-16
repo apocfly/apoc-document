@@ -1,7 +1,7 @@
 ---
 effect: 4
 revisions:
-  - date: "2026/12/14"
+  - date: "2026/12/16"
     description: 初版
     editor:
       - 2352

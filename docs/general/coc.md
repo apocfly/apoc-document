@@ -13,7 +13,7 @@ revisions:
     description: 修订第3.7条，调整序号
     editor:
       - 2352
-  - date: "2026/12/14"
+  - date: "2026/12/16"
     description: 重写文件，补充条款，细化处罚规则
     editor:
       - 2352
