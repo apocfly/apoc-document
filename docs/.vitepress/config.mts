@@ -25,7 +25,7 @@ export default defineConfig({
         }
     },
     head: [
-        ['link', {rel: 'icon', type: 'image/png', href: '/logo.png'}]
+        ['link', {rel: 'icon', type: 'image/png', sizes: '64x64', href: '/favicon.png'}]
     ],
     themeConfig: {
         logo: "/logo.png",
@@ -145,7 +145,7 @@ export default defineConfig({
                 },
                 footer: {
                     message: '本项目的全部文字在 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 条款下提供，附加条款亦可能应用。保留所有未明示授予的权利。',
-                    copyright: '仅供模拟飞行使用，请勿用于真实飞行。 Copyright © 2026-present APOCFLY'
+                    copyright: '仅供模拟飞行使用，请勿用于真实飞行。 Copyright © 2026-present Apocfly'
                 },
                 editLink: {
                     pattern: 'https://github.com/apocfly/apoc-document/tree/main/docs/:path',

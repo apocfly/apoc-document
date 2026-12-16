@@ -18,3 +18,5 @@ hero:
 ---
 
 <HomeSections />
+
+<HomeUpdates />

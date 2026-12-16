@@ -63,7 +63,6 @@ const sections: HomeSection[] = [
     <section class="home-sections" aria-labelledby="home-sections-title">
         <div class="home-sections-head">
             <h2 id="home-sections-title">按主题浏览</h2>
-            <p>选择你当前最关心的内容，直接进入对应文档。</p>
         </div>
 
         <div class="home-sections-grid">

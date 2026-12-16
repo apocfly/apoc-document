@@ -128,3 +128,30 @@
     filter: blur(0);
     cursor: text;
 }
+
+.VPHome {
+    position: relative;
+    isolation: isolate;
+}
+
+.VPHome::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 760px;
+    background-image:
+        radial-gradient(ellipse 50% 55% at 82% 14%, var(--vp-home-glow-primary) 0%, transparent 72%),
+        radial-gradient(ellipse 38% 42% at 8% 34%, var(--vp-home-glow-secondary) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+:root {
+    --vp-home-glow-primary: rgba(52, 81, 178, 0.14);
+    --vp-home-glow-secondary: rgba(56, 132, 255, 0.07);
+}
+
+.dark {
+    --vp-home-glow-primary: rgba(100, 128, 255, 0.2);
+    --vp-home-glow-secondary: rgba(56, 132, 255, 0.09);
+}
