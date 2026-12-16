@@ -1,5 +1,6 @@
 import DefaultTheme from 'vitepress/theme'
 import type { EnhanceAppContext } from 'vitepress'
+import HomeSections from './components/HomeSections.vue'
 import './custom.css'
 
 // 提示气泡交互：悬停由 CSS 负责，这里补充点击切换
@@ -30,6 +31,7 @@ export default {
     extends: DefaultTheme,
     enhanceApp(ctx: EnhanceAppContext) {
         DefaultTheme.enhanceApp?.(ctx)
+        ctx.app.component('HomeSections', HomeSections)
 
         if (typeof window !== 'undefined') {
             enableTooltipToggle()
