@@ -6,6 +6,9 @@ import {authorPlugin} from "./plugins/author.ts";
 import {effectPlugin} from "./plugins/effect.ts";
 import {revisionPlugin} from "./plugins/revision.ts";
 
+// 客户端与服务端构建可能并发初始化同一个渲染器，插件只注册一次
+const configuredMarkdownRenderers = new WeakSet<MarkdownItAsync>()
+
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
     title: "Apoc Document",
@@ -17,6 +20,11 @@ export default defineConfig({
     markdown: {
         math: true,
         config(md: MarkdownItAsync) {
+            if (configuredMarkdownRenderers.has(md)) {
+                return
+            }
+            configuredMarkdownRenderers.add(md)
+
             md.use(footnote);
             md.use(tooltipPlugin);
             md.use(authorPlugin);
