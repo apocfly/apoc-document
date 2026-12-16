@@ -1,5 +1,6 @@
 import DefaultTheme from 'vitepress/theme'
 import type { EnhanceAppContext } from 'vitepress'
+import HomeOnboarding from './components/HomeOnboarding.vue'
 import HomeSections from './components/HomeSections.vue'
 import HomeUpdates from './components/HomeUpdates.vue'
 import './custom.css'
@@ -32,6 +33,7 @@ export default {
     extends: DefaultTheme,
     enhanceApp(ctx: EnhanceAppContext) {
         DefaultTheme.enhanceApp?.(ctx)
+        ctx.app.component('HomeOnboarding', HomeOnboarding)
         ctx.app.component('HomeSections', HomeSections)
         ctx.app.component('HomeUpdates', HomeUpdates)
 

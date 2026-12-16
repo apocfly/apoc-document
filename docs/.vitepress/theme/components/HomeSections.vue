@@ -109,7 +109,13 @@ const sections: HomeSection[] = [
 
 <style scoped>
 .home-sections {
-    margin-top: 0.5rem;
+    margin-top: 56px;
+}
+
+@media (max-width: 639px) {
+    .home-sections {
+        margin-top: 40px;
+    }
 }
 
 .home-sections-head {

@@ -11,11 +11,13 @@ hero:
   actions:
     - theme: brand
       text: 开始使用
-      link: /tutorial/apoc_client
+      link: '#first-visit'
     - theme: alt
       text: 参与编写
       link: /about/contributing
 ---
+
+<HomeOnboarding />
 
 <HomeSections />
 
