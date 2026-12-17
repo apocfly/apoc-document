@@ -1,3 +1,9 @@
+---
+effect: 4
+author:
+  - 2352
+---
+
 # TeamSpeak 使用教程
 
 ## 下载方式

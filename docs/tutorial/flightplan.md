@@ -1,3 +1,11 @@
+---
+effect: 4
+author:
+  - 5516
+  - 2352
+---
+
+
 # 飞行计划提交
 
 > [!CAUTION]
@@ -67,6 +75,6 @@
 
 ## 参考资料
 
-[1] [Hongye Rudi Zhang.VATSIM 新版飞行计划 如何填写？](https://community.vatprc.net/t/topic/10670)
-[2] [Peixi Li.关于放行管制员检查航空器设备和监视代码的通知](https://community.vatprc.net/t/topic/9695)
-[3] [Hongye Rudi Zhang.VATSIM新版飞行计划规范及指南](https://community.vatprc.net/t/topic/6068)
+1. [Hongye Rudi Zhang.VATSIM 新版飞行计划 如何填写？](https://community.vatprc.net/t/topic/10670)
+2. [Peixi Li.关于放行管制员检查航空器设备和监视代码的通知](https://community.vatprc.net/t/topic/9695)
+3. [Hongye Rudi Zhang.VATSIM新版飞行计划规范及指南](https://community.vatprc.net/t/topic/6068)

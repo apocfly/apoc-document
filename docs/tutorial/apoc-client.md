@@ -1,7 +1,13 @@
 ---
+effect: 4
 author:
   - 2352
   - '0407'
+#revisions:
+#  - date: "2026/12/16"
+#    description: 初版
+#    editor:
+#      - 2352
 ---
 
 # ApocClient 安装使用教程

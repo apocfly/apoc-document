@@ -1,3 +1,9 @@
+---
+effect: 4
+author:
+  - 2352
+---
+
 # AudioClient 使用教程
 
 ## 1. 软件的下载与安装
