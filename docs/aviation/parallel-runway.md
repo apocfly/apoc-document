@@ -55,8 +55,8 @@
    则可以不再监视。通常来讲管制员不再需要通知机组雷达监视服务已终止。
 9. 恶劣气象条件下，及时中止平行跑道独立平行仪表进近。
 
-![](images/parallel_runway/3-1-NTZ-NOZ.jpeg)
-![](images/parallel_runway/3-2-NTZ-ES.png)
+![](images/parallel-runway/3-1-NTZ-NOZ.jpeg)
+![](images/parallel-runway/3-2-NTZ-ES.png)
 
 ### 3.4 非侵入区（NTZ）
 

@@ -18,8 +18,15 @@ interface SortableUpdate extends HomeUpdate {
     sortKey: number
 }
 
+interface GitUpdateCache {
+    head: string
+    updates: Map<string, UpdateDetail | undefined>
+}
+
 const docsDir = fileURLToPath(new URL('../../', import.meta.url))
 const commitPrefix = /^(?:feat|fix|docs|refactor|chore|build|style|test|perf|ci)(?:\([^)]*\))?!?\s*[:：]\s*/i
+// 同一 HEAD 内跨热重载复用 Git 查询结果，HEAD 变化时整体失效
+let gitUpdateCache: GitUpdateCache | undefined
 
 const toSortKey = (date: string) => Number(date.replaceAll('-', ''))
 
@@ -65,6 +72,42 @@ const getGitUpdate = (path: string): UpdateDetail | undefined => {
             : undefined
     } catch {
         return undefined
+    }
+}
+
+const getGitHead = () => {
+    try {
+        return execFileSync('git', ['rev-parse', 'HEAD'], {
+            cwd: docsDir,
+            encoding: 'utf8',
+            stdio: ['ignore', 'pipe', 'ignore'],
+            windowsHide: true
+        }).trim()
+    } catch {
+        return undefined
+    }
+}
+
+const createGitUpdateReader = () => {
+    const head = getGitHead()
+
+    if (!head) {
+        return getGitUpdate
+    }
+
+    let cache = gitUpdateCache
+
+    if (cache?.head !== head) {
+        cache = { head, updates: new Map() }
+        gitUpdateCache = cache
+    }
+
+    return (path: string) => {
+        if (!cache.updates.has(path)) {
+            cache.updates.set(path, getGitUpdate(path))
+        }
+
+        return cache.updates.get(path)
     }
 }
 
@@ -131,13 +174,14 @@ export default createContentLoader('**/*.md', {
     includeSrc: true,
     transform(pages) {
         const updates: SortableUpdate[] = []
+        const getUpdate = createGitUpdateReader()
 
         for (const page of pages) {
             if (page.url === '/' || page.url === '/index.html') {
                 continue
             }
 
-            const detail = getGitUpdate(getPagePath(page.url))
+            const detail = getUpdate(getPagePath(page.url))
                 ?? getRevisionUpdate(page.frontmatter.revisions)
 
             if (!detail) {

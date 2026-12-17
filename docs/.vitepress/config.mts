@@ -105,11 +105,13 @@ export default defineConfig({
                     {
                         text: '使用教程',
                         items: [
-                            {text: 'Swift安装使用教程', link: '/tutorial/swift'},
-                            {text: 'ApocClient安装使用教程', link: '/tutorial/apoc_client'},
                             {text: '模型库下载与安装', link: '/tutorial/model'},
+                            {text: 'ApocClient安装使用教程', link: '/tutorial/apoc-client'},
+                            {text: 'Swift安装使用教程', link: '/tutorial/swift'},
+                            {text: 'AudioClient安装使用教程', link: '/tutorial/audio-client'},
                             {text: 'Teamspeak安装使用教程', link: '/tutorial/teamspeak'},
-                            {text: 'AudioClient安装使用教程', link: '/tutorial/audio_client'},
+                            {text: 'ApocPlugin使用教程', link: '/tutorial/apoc-plugin'},
+                            {text: 'ACDM系统使用教程', link: '/tutorial/acdm'},
                             {text: '飞行计划提交', link: '/tutorial/flightplan'},
                             {text: '航路查询', link: '/tutorial/route'},
                             {text: 'Hoppie DCL使用教程', link: '/tutorial/dcl'},
@@ -120,17 +122,17 @@ export default defineConfig({
                         text: '航空知识',
                         items: [
                             {text: 'RVSM空域', link: '/aviation/rvsm'},
-                            {text: '航空器分类', link: '/aviation/aircraft_type'},
+                            {text: '航空器分类', link: '/aviation/aircraft-type'},
                             {text: '空域分类', link: '/aviation/airspace'},
                             {text: '飞行情报区', link: '/aviation/FIR'},
                             {text: '气压基准与高度表拨正程序', link: '/aviation/QNH'},
                             {text: '气象报文解读', link: '/aviation/metar'},
-                            {text: '平行跑道运行', link: '/aviation/parallel_runway'},
+                            {text: '平行跑道运行', link: '/aviation/parallel-runway'},
                             {text: '应答机', link: '/aviation/squawk'},
                             {text: '航空器尾流间隔', link: '/aviation/turbulence'},
                             {text: '程序过渡点', link: '/aviation/via'},
                             {text: '陆空对话', link: '/aviation/airground'},
-                            {text: '本场起落', link: '/aviation/local_training'}
+                            {text: '本场起落', link: '/aviation/local-training'}
                         ]
                     },
                     {

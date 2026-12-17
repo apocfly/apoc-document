@@ -24,9 +24,9 @@ const steps: OnboardingStep[] = [
         title: '安装客户端与语音工具',
         description: '选择 ApocClient 或 Swift 连接服务器。使用 Swift 时还需安装 AudioClient。',
         links: [
-            { text: 'ApocClient 安装', link: '/tutorial/apoc_client' },
+            { text: 'ApocClient 安装', link: '/tutorial/apoc-client' },
             { text: 'Swift 安装', link: '/tutorial/swift' },
-            { text: 'AudioClient 安装', link: '/tutorial/audio_client' }
+            { text: 'AudioClient 安装', link: '/tutorial/audio-client' }
         ]
     },
     {

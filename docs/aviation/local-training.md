@@ -36,7 +36,7 @@
 四个转弯按顺序称为**一转弯、二转弯、三转弯、四转弯**，管制指令中常以转弯位置下达间隔指令。
 
 下图为一个标准左起落航线的示意图
-![](./images/local_training/2-1-left-pattern.png)
+![](images/local-training/2-1-left-pattern.png)
 *图片来源于 [百度百科-五边飞行](https://baike.baidu.com/item/%E4%BA%94%E8%BE%B9%E9%A3%9E%E8%A1%8C/8704257)*
 
 第三边距跑道侧方的距离没有统一标准，一般以能清楚目视跑道、便于四转弯后直接对正为原则，小型航空器通常保持在跑道侧方 1—2 公里。
@@ -76,15 +76,15 @@
 - HongQiao Tower, B2352, [with information Alpha,], request local training.
 
 此时管制员会根据机场运行细则来给予许可，对于上海虹桥国际机场来说，其机场运行细则第2.22.2条明确写到
-![](./images/local_training/4-1-AD.png)
+![](images/local-training/4-1-AD.png)
 
 > [!TIP]
-> 这里的`ABCD`是[进近速度分类](./aircraft_type.md#1-进近速度分类)
+> 这里的`ABCD`是[进近速度分类](aircraft-type.md#1-进近速度分类)
 
 > [!DANGER]
 > 虽然上海虹桥国际机场的机场运行细则内写的C、D类高度(QNH)450m  
 > 但在机场运行细则第2.17条明确写到  
-> ![](./images/local_training/4-2-airspace.png)
+> ![](images/local-training/4-2-airspace.png)
 > **虹桥塔台无法对(QNH)300米(含)以上的航空器提供管制服务** ~~致敬最速OBS之人~~
 
 塞斯纳172属于A类飞机，起落航线高度为(QNH)300米。  

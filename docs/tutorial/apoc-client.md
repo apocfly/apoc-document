@@ -34,7 +34,7 @@ ApocClient目前支持微软模拟飞行 MSFS 2020/2024 以及 X-Plane 11/12 四
 
 > [!CAUTION]
 > **截止编写本文**，ApocClient仅支持`微软模拟飞行2020`、`微软模拟飞行2024`、`XPlane 11`和`XPlane 12`  
-> 对于其他模拟器，请使用[Swift](./swift.md)与[AudioClient](./audio_client.md)
+> 对于其他模拟器，请使用[Swift](./swift.md)与[AudioClient](audio-client.md)
 
 ## 3. 安装ApocClient
 

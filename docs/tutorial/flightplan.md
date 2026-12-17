@@ -16,7 +16,7 @@
 - 尾流分类：按照飞机最大起飞重量进行填写，[在此处查询](https://www.icao.int/publications/doc-8643-aircraft-type-designators/search)
 
 > [!Note]
-> 填写的为：WTC（ICAO**四类**），而不是RECAT-CN分类。可[在此](../aviation/aircraft_type)了解更多
+> 填写的为：WTC（ICAO**四类**），而不是RECAT-CN分类。可[在此](../aviation/aircraft-type)了解更多
 
 - 设备代码（ICAO/FAA）：通用代码（SDE2E3FGILRWXY）。此部分比较复杂，将在完整计划填写完成后再次进行解析。
 - 二次雷达代码（仅ICAO）：通用代码（LB2）。同上，将在后文阐述。

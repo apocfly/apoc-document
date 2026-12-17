@@ -52,11 +52,11 @@
 
 软件主界面如下图所示
 
-![](./images/audio_client/1.png)
+![](images/audio-client/1.png)
 
 现在我们点击登录按钮的右边设置按钮，或者点击菜单栏中的`文件->首选项`，打开设置面板，如下图所示
 
-![](./images/audio_client/2.png)
+![](images/audio-client/2.png)
 
 我们需要进行如下操作
 
@@ -70,7 +70,7 @@
 
 测试完成后，回到主页面，输入账号与密码，点击登录，登录成功后页面应该如下图所示
 
-![](./images/audio_client/3.png)
+![](images/audio-client/3.png)
 
 此时我们点击连接服务器
 
@@ -83,7 +83,7 @@
 
 飞行员页面如下图所示
 
-![](./images/audio_client/4.png)
+![](images/audio-client/4.png)
 
 进入该页面，首先我们需要检查左下角通讯数据面板，查看模拟器状态是否为已连接。
 
@@ -92,7 +92,7 @@
 
 如果未连接或者连接失败，则检查FSUIPC/XPUIPC是否正确安装并加载，或选择手动调整频率。
 
-![](./images/audio_client/5.png)
+![](images/audio-client/5.png)
 
 > [!NOTE] 本段内容仅XP玩家须知
 > 由于XPUIPC未能提供支持8.33kHz的频率获取接口，所以对于XP，仅能获取到频率后两位小数，即123.456这个频率，软件仅能读取到123.45。
@@ -101,7 +101,7 @@
 
 一个正确配置的典型界面应该如下图所示：
 
-![](./images/audio_client/6.png)
+![](images/audio-client/6.png)
 
 - TX：在该频率发言，如果不打开TX，则无法发送语音，同一时间内只能有一个频率的TX处于激活状态
 - RX：接受该频率的语音，如果不打开RX，则无法接受该频率的语音，同一时间可以有多个频率的RX处于激活状态
@@ -111,7 +111,7 @@
 
 如果您使用EuroScope连接至服务器，则软件会自动路由至管制员部分，如下图所示
 
-![](./images/audio_client/7.png)
+![](images/audio-client/7.png)
 
 通讯面板的部分按钮操作与机组端一致，这里不再赘述
 
@@ -119,7 +119,7 @@
 
 缩小窗口点击后会隐藏主窗口，小窗口如下
 
-![](./images/audio_client/8.png)
+![](images/audio-client/8.png)
 
 该小窗口会置顶显示
 
@@ -131,7 +131,7 @@
 2. 使用Flyatcsim提供的D-ATIS生成链接
 3. 检查生成的D-ATIS是否正确无误
 
-![](./images/audio_client/9.png)
+![](images/audio-client/9.png)
 
 跑道信息是否完整无误，是否有其他问题等等
 

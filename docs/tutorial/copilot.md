@@ -198,7 +198,7 @@ author:
 
 请参阅：
 
-[APOC 行为准则 第二章-飞行员行为准则](https://docs.apocfly.com/general/coc#%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E9%A3%9E%E8%A1%8C%E5%91%98%E8%A1%8C%E4%B8%BA%E5%87%86%E5%88%99)：
+[APOC 行为准则 第二章-飞行员行为准则](../general/coc#_2-3-共同承担责任)：
 
 > 双方机组成员承担同等责任。
 
