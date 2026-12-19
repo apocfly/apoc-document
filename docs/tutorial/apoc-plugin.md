@@ -1,6 +1,10 @@
 ---
 effect: 4
 revisions:
+  - date: "2026/12/19"
+    description: 校准 ACDM 前置条件与凭证说明
+    editor:
+      - 2352
   - date: "2026/12/17"
     description: 初版
     editor:
@@ -30,8 +34,8 @@ ACDM 的完整操作步骤、离场列表配置与状态说明，请阅读 [ACDM
 ### 3.1 准备
 
 - 已安装的 EuroScope
-- `ApocPlugin.dll`，请从 APOC 官方渠道或活动管理员处获取
-- 如需使用 ACDM，账号需已绑定本场活动的管制席位，且建议使用 ApocPlugin 1.6.0 及以上版本
+- `ApocPlugin.dll`，请从管制群内或者[下载站](https://file.apocfly.com/ApocPlugin)获取
+- 如需使用 ACDM，账号需具备管制员资格且未被暂停，并已报名本场活动的管制席位；建议使用 ApocPlugin 1.6.0 及以上版本
 
 ### 3.2 加载插件
 
@@ -69,8 +73,7 @@ ACDM 的完整操作步骤、离场列表配置与状态说明，请阅读 [ACDM
 3. 消息区依次出现 `ACDM: ACDM pairing...` 与 `ACDM: ACDM paired`，表示配对成功。
 
 配对成功后，插件会加密保存登录凭证，并自动连接实时队列。  
-凭证失效时会提示 `ACDM token expired, pair again`，重新生成配对码并配对即可。  
-同一账号同时只能有一台插件在线。
+凭证绑定账号，不绑定单个活动，在有效期内可以跨活动使用；凭证失效或被撤销时会提示 `ACDM token expired, pair again`，重新生成配对码并配对即可。同一账号同时只能有一台插件在线。
 
 ### 5.2 列表项与操作
 
